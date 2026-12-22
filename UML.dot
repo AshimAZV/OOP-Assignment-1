@@ -1,0 +1,41 @@
+digraph OOP {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.55", ranksep="0.85", fontname="Arial", label="Gym Locker Room - UML class diagram", labelloc="t", fontsize=20];
+  node [shape=plain, fontname="Arial"];
+  edge [fontname="Arial", fontsize=10, color="#475569", arrowsize=0.8];
+
+  Student [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
+      <TR><TD BGCOLOR="#dbeafe"><B>Student</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#334155">- name : String<BR ALIGN="LEFT"/>- bagSize : int</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#0f172a">+ Student(name : String, bagSize : int)<BR ALIGN="LEFT"/>- setName(name : String) : void<BR ALIGN="LEFT"/>+ setBagSize(size : int) : void<BR ALIGN="LEFT"/>+ getName() : String<BR ALIGN="LEFT"/>+ getBagSize() : int</FONT></TD></TR>
+    </TABLE>
+  >];
+
+  Locker [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
+      <TR><TD BGCOLOR="#dcfce7"><B>Locker</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#334155">- number : int<BR ALIGN="LEFT"/>- size : int<BR ALIGN="LEFT"/>- owner : Student</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#0f172a">+ Locker(number : int, size : int)<BR ALIGN="LEFT"/>+ isFree() : boolean<BR ALIGN="LEFT"/>+ put(student : Student) : void<BR ALIGN="LEFT"/>+ take() : Student<BR ALIGN="LEFT"/>+ getEmptySpace() : int<BR ALIGN="LEFT"/>+ getNumber() : int<BR ALIGN="LEFT"/>+ getSize() : int<BR ALIGN="LEFT"/>+ getOwner() : Student</FONT></TD></TR>
+    </TABLE>
+  >];
+
+  LockerRoom [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
+      <TR><TD BGCOLOR="#fef3c7"><B>LockerRoom</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#334155">- lockers : Locker[]<BR ALIGN="LEFT"/>- count : int</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#0f172a">+ LockerRoom(capacity : int)<BR ALIGN="LEFT"/>+ addLocker(size : int) : void<BR ALIGN="LEFT"/>+ put(student : Student) : Locker<BR ALIGN="LEFT"/>+ take(name : String) : Student<BR ALIGN="LEFT"/>+ findLocker(name : String) : Locker<BR ALIGN="LEFT"/>- findLockerOrNull(name : String) : Locker<BR ALIGN="LEFT"/>- normalizeName(name : String) : String<BR ALIGN="LEFT"/>+ getCount() : int<BR ALIGN="LEFT"/>+ getLockers() : Locker[]<BR ALIGN="LEFT"/>+ getStatus() : String<BR ALIGN="LEFT"/>+ getReport() : String<BR ALIGN="LEFT"/>- formatLocker(locker : Locker, includeEmptySpace : boolean) : String</FONT></TD></TR>
+    </TABLE>
+  >];
+
+  Main [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6">
+      <TR><TD BGCOLOR="#f3e8ff"><B>Main</B></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#334155">- DEFAULT_LOCKER_SIZES : int[] {static final}</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#0f172a">+ main(args : String[]) : void {static}<BR ALIGN="LEFT"/>- createDefaultRoom() : LockerRoom {static}<BR ALIGN="LEFT"/>- requireWordCount(words : String[], expected : int, usage : String) : void {static}<BR ALIGN="LEFT"/>- parseInteger(value : String, description : String) : int {static}<BR ALIGN="LEFT"/>- printHelp() : void {static}<BR ALIGN="LEFT"/>- runTask4(barcode : String) : void {static}<BR ALIGN="LEFT"/>- task4Put(room : LockerRoom, name : String, bagSize : int) : void {static}<BR ALIGN="LEFT"/>- task4Take(room : LockerRoom, name : String) : void {static}</FONT></TD></TR>
+    </TABLE>
+  >];
+
+  LockerRoom -> Locker [dir=both, arrowtail=diamond, arrowhead=none, label=" contains 0..*", taillabel="1", headlabel="0..*"];
+  Locker -> Student [dir=both, arrowtail=none, arrowhead=none, label=" owner 0..1", taillabel="0..1", headlabel="0..1"];
+  Main -> LockerRoom [style=dashed, arrowhead=vee, label=" creates / uses"];
+}
